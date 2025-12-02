@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nanya Bird Station</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #1a1f16;
+            --bg-card: #242a1e;
+            --accent-green: #7cb342;
+            --accent-gold: #d4a24c;
+            --accent-teal: #4db6ac;
+            --text-primary: #e8e6e1;
+            --text-secondary: #a8a498;
+            --text-muted: #6b6a60;
+            --border-subtle: rgba(124, 179, 66, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        header {
+            padding: 1rem 2rem;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-img {
+            width: 148px;
+            height: 1 48px;
+            background: var(--bg-dark);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Main Layout */
+        main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            height: calc(100vh - 80px);
+        }
+        
+        .panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .panel.full-height {
+            grid-row: span 2;
+        }
+        
+        .panel-header {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .panel-content {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Cartesian Plane */
+        #cartesian-plane {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Log Viewer */
+        .log-container {
+            height: 100%;
+            overflow-y: auto;
+            padding: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            background: #111;
+        }
+        
+        .log-line {
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        
+        .log-line:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .log-info { color: var(--text-secondary); }
+        .log-warning { color: var(--accent-gold); }
+        .log-error { color: #ef5350; }
+        .log-success { color: var(--accent-green); }
+        .log-teal { color: var(--accent-teal); }
+        
+        /* Detection Feed */
+        .detection-line {
+            padding: 0.4rem 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.25rem;
+            font-size: 0.7rem;
+            border-left: 3px solid var(--accent-green);
+            background: rgba(255,255,255,0.02);
+        }
+        
+        .detection-line:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .detection-line.node-A { border-left-color: var(--accent-green); }
+        .detection-line.node-B { border-left-color: var(--accent-gold); }
+        .detection-line.node-C { border-left-color: var(--accent-teal); }
+        
+        .detection-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.2rem;
+        }
+        
+        .detection-species {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .detection-node {
+            font-size: 0.65rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .detection-node.node-A { background: rgba(124, 179, 66, 0.2); color: var(--accent-green); }
+        .detection-node.node-B { background: rgba(212, 162, 76, 0.2); color: var(--accent-gold); }
+        .detection-node.node-C { background: rgba(77, 182, 172, 0.2); color: var(--accent-teal); }
+        
+        .detection-meta {
+            color: var(--text-muted);
+            font-size: 0.65rem;
+        }
+        
+        /* Scrollbar */
+        .log-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .log-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .log-container::-webkit-scrollbar-thumb {
+            background: var(--border-subtle);
+            border-radius: 3px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1000px) {
+            main {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+                height: auto;
+            }
+            
+            .panel {
+                min-height: 300px;
+            }
+            
+            .panel.full-height {
+                grid-row: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-img">
+                <img src="/static/logo.jpg" alt="Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='🐦';">
+            </div>
+            <div>
+                <h1>Nanya Bird Station - Dashboard</h1>
+                <div class="subtitle">Multi-Node Detection and Triangulation. Federation University Australia</div>
+            </div>
+        </div>
+        <div class="status">
+            <div class="status-dot"></div>
+            <span>Live</span>
+        </div>
+    </header>
+    
+    <main>
+        <div class="panel full-height">
+            <div class="panel-header">
+                <span>Node Positions</span>
+                <span style="font-size: 0.75rem; color: var(--text-muted);">Cartesian Plane (meters)</span>
+            </div>
+            <div class="panel-content">
+                <canvas id="cartesian-plane"></canvas>
+            </div>
+        </div>
+        
+        <div class="panel">
+            <div class="panel-header">
+                <span>Live Detection Feed</span>
+                <span id="feed-status" style="font-size: 0.75rem; color: var(--text-muted);">Loading...</span>
+            </div>
+            <div class="panel-content">
+                <div class="log-container" id="detection-feed"></div>
+            </div>
+        </div>
+        
+        <div class="panel">
+            <div class="panel-header">
+                <span>Triangulation Log</span>
+                <span id="log-status" style="font-size: 0.75rem; color: var(--text-muted);">Loading...</span>
+            </div>
+            <div class="panel-content">
+                <div class="log-container" id="log-container"></div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // Node colors
+        const nodeColors = {
+            'A': '#7cb342',
+            'B': '#d4a24c',
+            'C': '#4db6ac'
+        };
+        
+        // Canvas setup
+        const canvas = document.getElementById('cartesian-plane');
+        const ctx = canvas.getContext('2d');
+        let nodes = {};
+        let results = [];
+        
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            drawPlane();
+        }
+        
+        function drawPlane() {
+            const w = canvas.width;
+            const h = canvas.height;
+            const padding = 60;
+            
+            // Clear
+            ctx.fillStyle = '#1a1f16';
+            ctx.fillRect(0, 0, w, h);
+            
+            // Calculate scale to fit nodes
+            let minX = -10, maxX = 120, minY = -10, maxY = 100;
+            
+            const scaleX = (w - padding * 2) / (maxX - minX);
+            const scaleY = (h - padding * 2) / (maxY - minY);
+            const scale = Math.min(scaleX, scaleY);
+            
+            const offsetX = padding + (w - padding * 2 - (maxX - minX) * scale) / 2;
+            const offsetY = h - padding - (h - padding * 2 - (maxY - minY) * scale) / 2;
+            
+            function toCanvas(x, y) {
+                return [
+                    offsetX + (x - minX) * scale,
+                    offsetY - (y - minY) * scale
+                ];
+            }
+            
+            // Draw grid
+            ctx.strokeStyle = 'rgba(124, 179, 66, 0.1)';
+            ctx.lineWidth = 1;
+            
+            for (let x = 0; x <= maxX; x += 20) {
+                const [cx, cy1] = toCanvas(x, minY);
+                const [, cy2] = toCanvas(x, maxY);
+                ctx.beginPath();
+                ctx.moveTo(cx, cy1);
+                ctx.lineTo(cx, cy2);
+                ctx.stroke();
+            }
+            
+            for (let y = 0; y <= maxY; y += 20) {
+                const [cx1, cy] = toCanvas(minX, y);
+                const [cx2, ] = toCanvas(maxX, y);
+                ctx.beginPath();
+                ctx.moveTo(cx1, cy);
+                ctx.lineTo(cx2, cy);
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            ctx.strokeStyle = 'rgba(124, 179, 66, 0.3)';
+            ctx.lineWidth = 2;
+            
+            // X axis
+            const [x0, y0] = toCanvas(minX, 0);
+            const [x1, ] = toCanvas(maxX, 0);
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y0);
+            ctx.stroke();
+            
+            // Y axis
+            const [ax0, ay0] = toCanvas(0, minY);
+            const [, ay1] = toCanvas(0, maxY);
+            ctx.beginPath();
+            ctx.moveTo(ax0, ay0);
+            ctx.lineTo(ax0, ay1);
+            ctx.stroke();
+            
+            // Axis labels
+            ctx.fillStyle = '#6b6a60';
+            ctx.font = '11px Source Sans 3';
+            ctx.textAlign = 'center';
+            
+            for (let x = 0; x <= maxX; x += 20) {
+                const [cx, cy] = toCanvas(x, 0);
+                ctx.fillText(x + 'm', cx, cy + 15);
+            }
+            
+            ctx.textAlign = 'right';
+            for (let y = 20; y <= maxY; y += 20) {
+                const [cx, cy] = toCanvas(0, y);
+                ctx.fillText(y + 'm', cx - 8, cy + 4);
+            }
+            
+            // Draw triangle connecting nodes
+            if (Object.keys(nodes).length >= 3) {
+                ctx.strokeStyle = 'rgba(124, 179, 66, 0.2)';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                
+                const nodeList = ['A', 'B', 'C'];
+                nodeList.forEach((id, i) => {
+                    const [cx, cy] = toCanvas(nodes[id].x, nodes[id].y);
+                    if (i === 0) ctx.moveTo(cx, cy);
+                    else ctx.lineTo(cx, cy);
+                });
+                ctx.closePath();
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+            
+            // Draw triangulated positions
+            results.forEach(result => {
+                const x = parseFloat(result.x_meters);
+                const y = parseFloat(result.y_meters);
+                if (!isNaN(x) && !isNaN(y)) {
+                    const [cx, cy] = toCanvas(x, y);
+                    
+                    ctx.fillStyle = 'rgba(124, 179, 66, 0.3)';
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    ctx.fillStyle = '#7cb342';
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+            
+            // Draw nodes
+            Object.entries(nodes).forEach(([id, pos]) => {
+                const [cx, cy] = toCanvas(pos.x, pos.y);
+                const color = nodeColors[id];
+                
+                // Outer ring
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+                ctx.stroke();
+                
+                // Inner circle
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Label
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 14px Source Sans 3';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(id, cx, cy);
+                
+                // Position label
+                ctx.fillStyle = '#a8a498';
+                ctx.font = '10px Source Sans 3';
+                ctx.fillText(`(${pos.x}, ${pos.y})`, cx, cy + 28);
+            });
+        }
+        
+        // Load nodes
+        async function loadNodes() {
+            try {
+                const response = await fetch('/api/nodes');
+                nodes = await response.json();
+                drawPlane();
+            } catch (e) {
+                console.error('Error loading nodes:', e);
+            }
+        }
+        
+        // Load results
+        async function loadResults() {
+            try {
+                const response = await fetch('/api/results');
+                results = await response.json();
+                drawPlane();
+            } catch (e) {
+                console.error('Error loading results:', e);
+            }
+        }
+        
+        // Load and display log
+        async function loadLog() {
+            try {
+                const response = await fetch('/api/log');
+                const data = await response.json();
+                const container = document.getElementById('log-container');
+                
+                container.innerHTML = data.lines.map(line => {
+                    let className = 'log-info';
+                    if (line.includes('ERROR')) className = 'log-error';
+                    else if (line.includes('WARNING')) className = 'log-warning';
+                    else if (line.includes('✓')) className = 'log-success';
+                    
+                    return `<div class="log-line ${className}">${escapeHtml(line.trim())}</div>`;
+                }).join('');
+                
+                // Auto-scroll to bottom
+                container.scrollTop = container.scrollHeight;
+                
+                document.getElementById('log-status').textContent = `${data.lines.length} lines`;
+                
+            } catch (e) {
+                console.error('Error loading log:', e);
+                document.getElementById('log-status').textContent = 'Error';
+            }
+        }
+        
+        // Load and display live detections (raw CSV lines)
+        async function loadDetectionFeed() {
+            try {
+                const response = await fetch('/api/detections/live');
+                const data = await response.json();
+                const container = document.getElementById('detection-feed');
+                
+                if (data.lines.length <= 1) {
+                    container.innerHTML = '<div class="log-line log-info">No detections yet...</div>';
+                    document.getElementById('feed-status').textContent = '0 lines';
+                    return;
+                }
+                
+                // Show raw CSV lines (skip header, newest last)
+                const lines = data.lines.slice(1);
+                
+                container.innerHTML = lines.map(line => {
+                    // Color based on node (first character)
+                    const nodeId = line.charAt(0);
+                    let className = 'log-info';
+                    if (nodeId === 'A') className = 'log-success';
+                    else if (nodeId === 'B') className = 'log-warning';
+                    else if (nodeId === 'C') className = 'log-teal';
+                    
+                    return `<div class="log-line ${className}">${escapeHtml(line)}</div>`;
+                }).join('');
+                
+                // Auto-scroll to bottom
+                container.scrollTop = container.scrollHeight;
+                
+                document.getElementById('feed-status').textContent = `${lines.length} lines`;
+                
+            } catch (e) {
+                console.error('Error loading detection feed:', e);
+                document.getElementById('feed-status').textContent = 'Error';
+            }
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Initialize
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        loadNodes();
+        loadResults();
+        loadLog();
+        loadDetectionFeed();
+        
+        // Refresh
+        setInterval(loadLog, 3000);            // Log every 3 seconds
+        setInterval(loadDetectionFeed, 3000);  // Detections every 3 seconds
+        setInterval(loadResults, 10000);       // Results every 10 seconds
+    </script>
+</body>
+</html>

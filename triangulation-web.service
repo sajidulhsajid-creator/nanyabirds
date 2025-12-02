@@ -1,0 +1,15 @@
+[Unit]
+Description=BirdNET Triangulation Web Interface
+After=network.target
+
+[Service]
+Type=simple
+User=anode
+WorkingDirectory=/home/anode/BirdNET-Pi/triangulation_web
+ExecStart=/usr/bin/python3 /home/anode/BirdNET-Pi/triangulation_web/app.py
+Restart=always
+RestartSec=10
+Environment=FLASK_ENV=production
+
+[Install]
+WantedBy=multi-user.target
